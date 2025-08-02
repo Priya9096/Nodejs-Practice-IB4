@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<head>
+    <title>My App</title>
+</head>
+<body>
+    <h1>All Registred Users List</h1>
+    <button id="btn">Show all users</button>
+
+    <pre id="user-data"></pre>
+
+    <script>
+        document.getElementById('btn').addEventListener('click',()=>{
+            fetch("http://localhost:3000/userData/")
+            .then((data)=>{
+                return data.json()
+            })
+            .then((finaldata)=>{
+                document.getElementById("user-data").innerHTML=JSON.stringify(finaldata,null,2);
+            })
+
+        })
+    </script>
+</body>
+</html>
